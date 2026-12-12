@@ -17,4 +17,3 @@ The repo root *is* the dotfiles home: it's cloned to `~/dotfiles`, and stow (run
 | [Editor](docs/editor.md) | Neovim config: plugins, LSP, debugging |
 | [PI agent](docs/pi-agent.md) | dual-provider model routing, config generation, interactive subagents |
 | [Secrets & git conventions](docs/secrets.md) | template vs. live files, `.gitignore` rules |
-| [Gaps](docs/gaps.md) | known rough edges |
