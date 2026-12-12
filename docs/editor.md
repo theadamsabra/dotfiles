@@ -15,6 +15,9 @@ Options: leader `Space`, 2-space indents, `cursorline`, relative line numbers.
 | Fuzzy finding | telescope.nvim (ripgrep-backed, hidden files included) |
 | Syntax | nvim-treesitter (lua, python, markdown) |
 | Debugging | nvim-dap + nvim-dap-ui + nvim-dap-python |
+| Images | image.nvim (sixel backend → iTerm2; renders image files and inline `![]()` in markdown) |
+
+Image rendering requires ImageMagick (`brew install imagemagick`, sixel-capable) and `allow-passthrough on` in tmux (see [Terminal](terminal.md)); restart the tmux server after enabling it.
 
 Mason auto-installs `basedpyright` (custom analysis settings); `lua_ls` uses lsp-zero's nvim config. DAP picks the venv python when one is found (`$VIRTUAL_ENV` or a nearby `.venv`), else `python3`, and runs `debugpy.adapter`.
 
