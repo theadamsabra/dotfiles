@@ -15,7 +15,7 @@ Options: leader `Space`, 2-space indents, `cursorline`, relative line numbers.
 | Fuzzy finding | telescope.nvim (ripgrep-backed, hidden files included) |
 | Syntax | nvim-treesitter (lua, python, markdown) |
 | Debugging | nvim-dap + nvim-dap-ui + nvim-dap-python |
-| Images | image.nvim (sixel backend → iTerm2; renders image files and inline `![]()` in markdown) |
+| Images (files + markdown) | image.nvim (sixel backend → iTerm2) + markview.nvim (renders inline `![]()` in markdown) |
 
 Image rendering requires ImageMagick (`brew install imagemagick`, sixel-capable) and `allow-passthrough on` in tmux (see [Terminal](terminal.md)); restart the tmux server after enabling it.
 

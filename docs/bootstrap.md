@@ -17,4 +17,4 @@ ln -s ../../dotfiles/.pi/agent/extensions   ~/.pi/agent/extensions
 - Stow handles *directory* packages only (`.tmux.conf` is a plain file — link it by hand).
 - `~/.pi/agent/` is PI's own runtime directory, so its tracked config is linked in file-by-file instead of stowing `.pi`.
 - The first `nvim` run is self-installing: lazy.nvim clones itself, installs the plugins pinned in `lazy-lock.json`, Mason ensures `basedpyright`, treesitter builds its parsers.
-- Until the `.zshrc` pipeline path is fixed ([Gaps](gaps.md)), generate `~/dotfiles/.pi/agent/models.json` once by hand: run the sed pipeline from `~/.zshrc` (described in [PI agent — Config generation](pi-agent.md#config-generation)) with the `~/.dotfiles` prefix replaced by `~/dotfiles`.
+- The `.zshrc` config generation pipeline (see [PI agent — Config generation](pi-agent.md#config-generation)) currently writes to `$HOME/.dotfiles/.pi/agent/models.json` (with a leading dot), but the repo is cloned to `~/dotfiles` without the dot — so the pipeline silently does nothing. Generate `~/.pi/agent/models.json` by hand once (see [PI agent — Config generation](pi-agent.md#config-generation)).

@@ -9,6 +9,8 @@ A single local OpenAI-compatible server serves two providers on two ports; `sett
 
 Both speak `openai-completions` to `local/qwen` on the shared `PI_MODEL_HOST`, each with its own API key.
 
+`settings.json` loads two packages: `pi-web-access` (gives the orchestrator `web_search` / `web_fetch` tools) and `pi-artifacts` (enables publishing markdown, dashboards, and other artifacts).
+
 | Env var (in `~/.env`) | Meaning |
 |-----------------------|---------|
 | `PI_MODEL_HOST` | Host of the model server |
@@ -21,12 +23,20 @@ On every shell start, `.zshrc` (if the template exists) loads `~/.env` and seds 
 
 > **Gotcha:** before substituting, the pipeline copies each API key to a temp variable with any literal `|` escaped to `\|` (the sed delimiter). If you edit this block in `.zshrc`, keep the escaping.
 
-## Interactive subagents
+Additionally, `.zshrc` exports `PI_REASONING_LEVEL=max` so the model uses deeper reasoning.
 
-`extensions/interactive-subagents/` is a TypeScript extension that runs subagents in tmux panes, with a TUI status line (`config.json`: `status.enabled`), a `safe_bash` tool, and a `pi-auto-exit` hook plugin for pi-spawned Claude sessions. Agent definitions:
+## Extensions
+
+### Interactive subagents
+
+`extensions/interactive-subagents/` is a TypeScript extension that runs subagents in tmux panes, with a TUI status line (`config.json`: `status.enabled`), a `safe_bash` tool, and a `pi-auto-exit` hook plugin for pi-spawned Claude sessions.
 
 | Agent | Model | Thinking | Tools |
 |-------|-------|----------|-------|
 | researcher | `subagent/local/qwen` | medium | web_search, web_fetch, safe_bash |
 | scout | `subagent/local/qwen` | low | read, grep, find, ls |
 | worker | `subagent/local/qwen` | high | read, write, edit, bash, web_search, web_fetch (may spawn scout/researcher) |
+
+### Python lint
+
+`extensions/python-lint/` is a TypeScript extension that runs `ruff check` on every `.py` file the agent writes or edits, appending lint results to the tool output so the model sees feedback immediately. Install at `~/.pi/agent/extensions/python-lint/index.ts`.
